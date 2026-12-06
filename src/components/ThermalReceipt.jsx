@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { getImageUrl } from '../utils/imageUrl';
 
 const ThermalReceipt = forwardRef(({ transaction, storeSettings }, ref) => {
   if (!transaction) return null;
@@ -9,13 +10,7 @@ const ThermalReceipt = forwardRef(({ transaction, storeSettings }, ref) => {
   const storePhone = storeSettings?.store_phone || '081712693621';
   const receiptFooter = storeSettings?.receipt_footer_text || 'Barang yang sudah dibeli tidak bisa dikembalikan';
 
-  const backendBaseUrl = import.meta.env.VITE_API_URL 
-    ? import.meta.env.VITE_API_URL.replace('/api', '') 
-    : 'https://api.firza-portofolio.my.id';
-
-  const logoUrl = storeSettings?.store_logo 
-    ? `${backendBaseUrl}/storage/${storeSettings.store_logo}`
-    : null;
+  const logoUrl = getImageUrl(storeSettings?.store_logo);
 
   const formatRupiah = (val) =>
     new Intl.NumberFormat('id-ID', {

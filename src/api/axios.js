@@ -1,7 +1,10 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://api.firza-portofolio.my.id/api',
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_API_BASE_URL ||
+    'https://api.ffj-server.my.id/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

@@ -9,6 +9,7 @@ import {
   Settings
 } from 'lucide-react';
 import { showConfirm, showToast } from '../utils/sweetalert';
+import { getImageUrl } from '../utils/imageUrl';
 
 export default function MainLayout() {
   const { user, logout } = useContext(AuthContext);
@@ -40,16 +41,7 @@ export default function MainLayout() {
 
         // 2. OTOMATIS UBAH FAVICON LOGO BROWSER DARI STORAGE
         if (data?.store_logo) {
-          let baseUrl = import.meta.env.VITE_API_URL 
-            ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '') 
-            : 'https://api.firza-portofolio.my.id';
-
-          if (baseUrl.includes('://.firza')) {
-            baseUrl = baseUrl.replace('://.firza', '://api.firza');
-          }
-
-          const cleanPath = data.store_logo.startsWith('/') ? data.store_logo : `/${data.store_logo}`;
-          const currentLogoUrl = `${baseUrl}/storage${cleanPath.replace('/storage', '')}`;
+          const currentLogoUrl = getImageUrl(data.store_logo);
 
           let link = document.querySelector("link[rel*='icon']");
           if (!link) {
@@ -72,13 +64,7 @@ export default function MainLayout() {
   }, []);
 
   // Format URL Logo untuk Sidebar / Header
-  const backendBaseUrl = import.meta.env.VITE_API_URL 
-    ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '') 
-    : 'https://api.firza-portofolio.my.id';
-
-  const logoUrl = storeSettings?.store_logo 
-    ? `${backendBaseUrl}/storage/${storeSettings.store_logo.replace('/storage/', '').replace(/^\//, '')}`
-    : null;
+  const logoUrl = getImageUrl(storeSettings?.store_logo);
 
   const storeName = storeSettings?.store_name || 'POS System';
   const storeTagline = storeSettings?.store_tagline || 'Kasir & Inventaris';

@@ -1,58 +1,59 @@
 # 🛒 FFJ Mart POS - Frontend (React + Vite)
 
-Welcome to the **FFJ Mart Point of Sale (POS)** frontend repository. This application serves as the interactive user interface for managing sales transactions, inventory, product catalogs, and real-time reporting for the FFJ Mart store.
+Selamat datang di repositori frontend **FFJ Mart Point of Sale (POS)**. Aplikasi ini menyediakan antarmuka untuk mengelola transaksi penjualan, inventaris, katalog produk, dan laporan toko FFJ Mart secara langsung.
 
-The project is built using modern web standards with **React** and **Vite**, designed to be fast, responsive, and decoupled from the backend infrastructure. It communicates seamlessly with the Laravel REST API hosted on InfinityFree.
-
----
-
-## 🌟 Key Features
-
-- **Point of Sale Interface:** Fast and intuitive checkout workflow designed for cashier efficiency.
-- **Product & Category Management:** Real-time search, filtering, and stock visibility.
-- **Cart & Order Processing:** Dynamic cart state management with automatic price and tax calculations.
-- **Responsive Layout:** Optimized for desktop screens, tablets, and mobile touch displays.
-- **Asynchronous API Integration:** Built using Axios with centralized error handling and state feedback.
+Proyek ini dibuat menggunakan **React** dan **Vite** agar cepat, responsif, dan terpisah dari infrastruktur backend. Frontend di-host di **Vercel** dan berkomunikasi dengan Laravel REST API yang berjalan di home server FFJ.
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## 🌟 Fitur Utama
 
-- **Core Library:** [React](https://react.dev/) (v18+)
-- **Build Tool:** [Vite](https://vitejs.dev/)
-- **HTTP Client:** [Axios](https://axios-http.com/)
-- **Styling:** CSS3 / Modern Utility Styling
-- **Alerts & UI Notifications:** SweetAlert2 / Custom Modals
-- **Hosting Platform:** [Vercel](https://vercel.com/)
+- **Antarmuka kasir:** Proses checkout yang cepat dan mudah digunakan.
+- **Pengelolaan produk dan kategori:** Pencarian, penyaringan, dan informasi stok secara langsung.
+- **Keranjang dan pemrosesan pesanan:** Pengelolaan keranjang dinamis dengan perhitungan harga dan pajak otomatis.
+- **Tampilan responsif:** Dioptimalkan untuk komputer, tablet, dan perangkat seluler.
+- **Integrasi API asinkron:** Menggunakan Axios dengan penanganan error dan status terpusat.
 
 ---
 
-## ⚙️ Environment Variables Configuration
+## 🛠️ Teknologi dan Dependensi
 
-The frontend relies on environment variables to establish connectivity with the backend REST API. 
+- **Library utama:** [React](https://react.dev/) (v18+)
+- **Build tool:** [Vite](https://vitejs.dev/)
+- **Klien HTTP:** [Axios](https://axios-http.com/)
+- **Styling:** CSS3 / utility styling modern
+- **Peringatan dan notifikasi UI:** SweetAlert2 / modal kustom
+- **Hosting frontend:** [Vercel](https://ffjpos-frontend.vercel.app/)
+- **Hosting backend:** Home server FFJ, tersedia melalui HTTPS di `https://api.ffj-server.my.id`
 
-Create a `.env` file in the root of the `pos-frontend` directory:
+---
+
+## ⚙️ Konfigurasi Variabel Lingkungan
+
+Frontend menggunakan `VITE_API_URL` untuk terhubung ke backend REST API. URL dasar API saat ini adalah `https://api.ffj-server.my.id/api`.
+
+Untuk pengembangan lokal, buat file `.env` di direktori utama `pos-frontend`:
 
 ```env
-# URL target of the Laravel API hosted on InfinityFree
-VITE_API_BASE_URL=https://ffjmart-backend.wuaze.com/api
+# Laravel API di home server FFJ
+VITE_API_URL=https://api.ffj-server.my.id/api
 ```
 
-> **Important:** Always ensure the protocol is set to `https://` to avoid Mixed Content security errors when deployed on Vercel.
+`VITE_API_URL` memiliki prioritas lebih tinggi daripada `VITE_API_BASE_URL`. Jika keduanya tidak diatur, frontend menggunakan URL home server saat ini sebagai nilai bawaan. Gunakan URL HTTPS di lingkungan produksi untuk menghindari error Mixed Content. Jangan gunakan `localhost` sebagai URL API untuk frontend yang sudah di-deploy.
 
 ---
 
-## 🚀 Local Development Setup
+## 🚀 Menjalankan Pengembangan Lokal
 
-Follow these steps to run the frontend application locally on your machine:
+Ikuti langkah-langkah berikut untuk menjalankan frontend secara lokal:
 
-### 1. Prerequisites
-Ensure you have the following installed:
-- [Node.js](https://nodejs.org/) (v18.0.0 or higher)
-- [npm](https://www.npmjs.com/) (v9.0.0 or higher)
+### 1. Prasyarat
+Pastikan perangkat Anda telah memasang:
+- [Node.js](https://nodejs.org/) (v18.0.0 atau lebih baru)
+- [npm](https://www.npmjs.com/) (v9.0.0 atau lebih baru)
 
-### 2. Installation
-Clone the repository and install the project dependencies:
+### 2. Instalasi
+Clone repositori dan pasang dependensi proyek:
 
 ```bash
 git clone https://github.com/FirzaFJ/pos-frontend.git
@@ -60,16 +61,16 @@ cd pos-frontend
 npm install
 ```
 
-### 3. Running Development Server
-Start the Vite local development server:
+### 3. Menjalankan Server Pengembangan
+Jalankan server pengembangan lokal Vite:
 
 ```bash
 npm run dev
 ```
-By default, the application will be accessible at `http://localhost:5173`.
+Secara default, aplikasi dapat diakses melalui `http://localhost:5173`.
 
-### 4. Production Build Verification
-To test the production build locally before deploying:
+### 4. Memeriksa Build Produksi
+Untuk menguji build produksi secara lokal sebelum deployment:
 
 ```bash
 npm run build
@@ -78,44 +79,50 @@ npm run preview
 
 ---
 
-## 🌐 Deployment Guidelines (Vercel)
+## 🌐 Panduan Deployment
 
-This frontend is configured for deployment on **Vercel**:
+### Frontend (Vercel)
 
-1. Push your repository to **GitHub**.
-2. Log in to [Vercel](https://vercel.com/) and click **Add New Project**.
-3. Import the `pos-frontend` repository.
-4. Set the project configuration as follows:
+1. Push repositori ke **GitHub**.
+2. Masuk ke [Vercel](https://vercel.com/) dan pilih **Add New Project**.
+3. Impor repositori `pos-frontend`.
+4. Atur konfigurasi proyek sebagai berikut:
    - **Framework Preset:** `Vite`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-5. Expand **Environment Variables** and add:
-   - `VITE_API_BASE_URL` = `https://ffjmart-backend.wuaze.com/api`
-6. Click **Deploy**.
+5. Buka bagian **Environment Variables** dan tambahkan:
+   - `VITE_API_URL` = `https://api.ffj-server.my.id/api`
+6. Deploy proyek. Jika variabel lingkungan diubah, lakukan deploy ulang agar Vite menyertakan nilai terbaru ke dalam build.
+
+Aturan rewrite di `vercel.json` menyajikan halaman utama SPA untuk rute yang dikelola di sisi klien.
+
+### Backend API (Home Server)
+
+Frontend mengharapkan Laravel API dapat diakses publik melalui `https://api.ffj-server.my.id/api`. Pastikan domain atau konfigurasi reverse proxy home server menyajikan API melalui HTTPS, dan CORS Laravel mengizinkan request dari origin frontend yang sudah di-deploy. Frontend dan backend di-deploy secara terpisah.
 
 ---
 
-## 📁 Project Structure
+## 📁 Struktur Proyek
 
 ```text
 pos-frontend/
-├── public/              # Static assets (favicons, icons)
+├── public/              # Aset statis (favicon, ikon)
 ├── src/
-│   ├── api/             # Axios instance & centralized API request handlers
-│   ├── assets/          # Stylesheets and media assets
-│   ├── components/      # Reusable UI components (Buttons, Inputs, Cards)
-│   ├── context/         # React Context API for global state (Cart, Auth)
-│   ├── pages/           # Application views (POS, Dashboard, Inventory)
-│   ├── utils/           # Helper utilities (Formatters, SweetAlert wrappers)
-│   ├── App.jsx          # Main App component & route structure
-│   └── main.jsx         # Application entry point
-├── .env                 # Local environment variables
-├── package.json         # Project metadata and dependencies
-└── vite.config.js       # Vite configuration file
+│   ├── api/             # Instance Axios dan pengelola request API terpusat
+│   ├── assets/          # Stylesheet dan aset media
+│   ├── components/      # Komponen UI yang dapat digunakan kembali
+│   ├── context/         # React Context untuk state global (keranjang, autentikasi)
+│   ├── pages/           # Halaman aplikasi (POS, dashboard, inventaris)
+│   ├── utils/           # Fungsi bantu (formatter, wrapper SweetAlert)
+│   ├── App.jsx          # Komponen utama dan struktur rute aplikasi
+│   └── main.jsx         # Titik masuk aplikasi
+├── .env                 # Variabel lingkungan lokal
+├── package.json         # Metadata proyek dan dependensi
+└── vite.config.js       # Konfigurasi Vite
 ```
 
 ---
 
-## 📜 License
+## 📜 Lisensi
 
-This project is maintained and owned by **FFJ**.
+Proyek ini dikelola dan dimiliki oleh **FFJ**.

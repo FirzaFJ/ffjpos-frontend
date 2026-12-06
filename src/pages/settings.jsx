@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import { Store, Save, RefreshCw, Upload, Building, Phone, Mail, MapPin, FileText, Trash2 } from 'lucide-react';
 import { showToast, showAlert } from '../utils/sweetalert';
+import { getImageUrl } from '../utils/imageUrl';
 
 export default function Settings() {
   const [loading, setLoading] = useState(true);
@@ -29,28 +30,6 @@ export default function Settings() {
     store_email: '',
     receipt_footer_text: '',
   });
-
-  // HELPER PERBAIKAN URL GAMBAR (.ENV WITH FALLBACK TO MANUAL LINK)
-  const getImageUrl = (path) => {
-    if (!path) return null;
-
-    if (path.startsWith('http://') || path.startsWith('https://')) {
-      if (path.includes('://.firza')) {
-        return path.replace('://.firza', '://api.firza');
-      }
-      return path;
-    }
-
-    let baseUrl = import.meta.env.VITE_API_URL || 'https://api.firza-portofolio.my.id';
-    baseUrl = baseUrl.replace(/\/api\/?$/, '');
-
-    if (baseUrl.includes('://.firza')) {
-      baseUrl = baseUrl.replace('://.firza', '://api.firza');
-    }
-
-    const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    return `${baseUrl}/storage${cleanPath.replace('/storage', '')}`;
-  };
 
   useEffect(() => {
     fetchSettings();

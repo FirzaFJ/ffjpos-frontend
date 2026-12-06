@@ -4,6 +4,7 @@ import TransactionDetailModal from '../components/TransactionDetailModal';
 import ThermalReceipt from '../components/ThermalReceipt';
 import '../components/receipt.css';
 import { showToast, showAlert, showConfirm } from '../utils/sweetalert';
+import { getImageUrl } from '../utils/imageUrl';
 
 // Impor Library untuk Export File
 import ExcelJS from 'exceljs';
@@ -90,12 +91,8 @@ export default function TransactionHistory() {
       const res = await api.get('/settings');
       let data = res.data?.data || res.data || null;
 
-      if (data && data.logo) {
-        // 1. Ambil nama file/path murni (hilangkan domain lama atau prefix storage/)
-        const cleanPath = data.logo.replace(/^https?:\/\/[^\/]+\//, '').replace(/^storage\//, '');
-        
-        // 2. Gabungkan dengan URL domain hosting backend yang benar
-        data.logo = `https://api.firza-portofolio.my.id/storage/${cleanPath}`;
+      if (data?.store_logo) {
+        data.logo = getImageUrl(data.store_logo);
       }
 
       setStoreSettings(data);
